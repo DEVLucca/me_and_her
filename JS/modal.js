@@ -1,58 +1,48 @@
-// JS/modal.js
-
-// 1. LISTA DE FRASES PARA CADA SENTIMENTO
 const frasesPorSentimento = {
     triste: [
-        "Oi, meu amor...Eu sei que você está se sentindo pra baixo agora. Mas eu quero que você se lembre de uma coisa: Você é a pessoa mais forte e incrível que eu conheço. Esse sentimento vai passar, eu prometo. E até lá, eu estou aqui com você. Sempre. Te amo mais que tudo. ❤️"
+        "Ei, lembre-se de que você é incrível e muito forte. ✨",
+        "Não fica assim... eu fico aqui com você até tudo melhorar. 🌤️",
+        "Respeite o seu tempo, você tem um brilho único. 💫",
+        "Sempre que o desânimo bater, saiba que te admiro muito. 😊",
+        "Dias ruins passam, e você é maior do que qualquer tristeza. ⭐"
     ],
     cansada: [
-        "Ei, eu sei que você está cansada. O dia foi pesado, e está sendo bem difícil. Mas eu quero que você saiba que você não está sozinha. Eu estou aqui para você descansar e se apoiar quando precisar. Tire um tempo pra você, respire, e faça algo que você goste. Porque você merece descanso, merece paz. E merece alguém que a ama do jeito que eu amo você. 💕"
+        "Respire fundo... agora é o seu momento de pausar. Descanse. ☁️",
+        "Deixe os problemas de lado por um momento. Estou com você. ☕",
+        "O mundo espera. Agora o foco é o seu descanso. 🔋",
+        "Pode se apoiar em mim sempre que o cansaço bater. 🕊️",
+        "Você fez o seu melhor hoje e isso já é o suficiente. 🌿"
     ],
     saudade: [
-        "Essa foi uma das frases mais difíceis de montar, porque você odeia esse sentimento (lembro que você falou isso uma vez). Mas eu quero que você saiba que, mesmo quando estamos longe, meu amor por você só cresce. A saudade é um sinal do quanto você é importante para mim. E cada momento que passamos juntos é um tesouro que eu guardo no meu coração. Mal posso esperar para te ver de novo e matar essa saudade toda. Te amo demais!💖"
+        "A saudade só existe porque os nossos momentos são bons. 😊",
+        "Mesmo longe, você está nos meus pensamentos. ✨",
+        "Já já a gente se vê para matar essa saudade! 🎈",
+        "Pense em algo bom que vivemos... a saudade diminui. 💖",
+        "Contando os minutos para te ver e dar boas risadas! ⏳"
     ],
     feliz: [
-        "Ver esse sorriso no seu rosto é, de longe, a melhor parte do meu dia. Saber que você está feliz, faz o meu dia ficar mais leve e mais brilhante. Eu amo o seu sorriso, amo a sua luz, amo a sua energia. E amo ainda mais ser o cara que pode comemorar isso com você. Continue brilhando, meu bem. 🥰"
+        "Ver o seu sorriso é a melhor coisa que existe! 🥰",
+        "Fico muito feliz em ver você brilhando assim! ⭐",
+        "Que o seu dia continue leve e cheio de motivos para sorrir! 🌸",
+        "Você merece todo o sucesso e alegria do mundo! 🎆",
+        "O seu sorriso é contagiante! Continue feliz assim. 🌈"
     ]
 };
 
-// 2. FUNÇÃO PRINCIPAL PARA ABRIR O MODAL
 function abrirModal(sentimento) {
     const modal = document.getElementById('modal-overlay');
     const fraseTexto = document.getElementById('modal-frase');
-
-    // Seleciona as frases do sentimento escolhido
-    const listaFrases = frasesPorSentimento[sentimento];
+    const lista = frasesPorSentimento[sentimento];
     
-    if (listaFrases) {
-        // Escolhe uma frase aleatória dessa lista
-        const indiceAleatorio = Math.floor(Math.random() * listaFrases.length);
-        const fraseSelecionada = listaFrases[indiceAleatorio];
-
-        // Define a frase no HTML
-        fraseTexto.textContent = fraseSelecionada;
-        
-        // Exibe o modal
+    if (lista) {
+        fraseTexto.textContent = lista[Math.floor(Math.random() * lista.length)];
+        modal.style.display = 'flex';
         modal.classList.add('ativo');
     }
 }
 
-// 3. FUNÇÃO PARA FECHAR O MODAL
 function fecharModal() {
     const modal = document.getElementById('modal-overlay');
+    modal.style.display = 'none';
     modal.classList.remove('ativo');
 }
-
-// 4. Fechar o modal clicando no fundo (overlay)
-document.addEventListener('DOMContentLoaded', () => {
-    const modal = document.getElementById('modal-overlay');
-    
-    if (modal) {
-        modal.addEventListener('click', (evento) => {
-            // Se o clique foi exatamente no fundo (e não na caixa de conteúdo)
-            if (evento.target === modal) {
-                fecharModal();
-            }
-        });
-    }
-});

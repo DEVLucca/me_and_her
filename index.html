@@ -1,104 +1,88 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="shortcut icon" href="imagem/favicon.ico" type="image/x-icon">
-    <title>Para Você ❤️</title>
+    <title>Para Você ✨</title>
     <link rel="stylesheet" href="CSS/style.css">
     <link rel="stylesheet" href="CSS/razoes.css">
     <link rel="stylesheet" href="CSS/mensagem-especial.css">
     <link rel="stylesheet" href="CSS/modal.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
-
 <body>
 
     <div id="splash-screen">
-        <button id="enter-button">❤️ CLIQUE ❤️</button>
+        <button id="enter-button">✨ CLIQUE AQUI ✨</button>
     </div>
 
     <div id="main-content">
-
         <div id="music-player">
-            <img src="imagem/capa-musica.jpg" alt="Capa do Álbum" id="player-art">
+            <img src="imagem/me_and_her.jpeg" alt="Capa do Álbum" id="player-art">
             <div id="player-info">
-                <div id="player-song-title">And I Love Her</div>
-                <div id="player-song-artist">The Beatles</div>
+                <div id="player-song-title">I Wanna Be Yours</div>
+                <div id="player-song-artist">Arctic Monkeys</div>
             </div>
-
             <div id="timeline-container">
                 <div id="timeline-progress"></div>
             </div>
-
             <button id="play-pause-btn">
                 <i class="fas fa-play"></i>
             </button>
         </div>
+
         <div id="phone-frame">
-            <img id="slideshow" alt="Nossas fotos">
+            <img src="imagem/me_and_her.jpeg" alt="Nossa Foto" id="foto-unica" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
         </div>
 
         <div id="nossa-data">
-            <div id="nossa-data-titulo">NOSSA DATA</div>
-            <div id="nossa-data-valor">❤️ 19/11 ❤️</div>
+            <div id="nossa-data-titulo">NOSSO DIA</div>
+            <div id="nossa-data-valor">✨ 24/07 ✨</div>
         </div>
 
         <div id="counter"></div>
+        
         <p class="frase-romantica">
-            A cada dia que passa, meu coração se enche mais de carinho e admiração por você.
+            Cada momento que passamos juntos me mostra o quanto você é especial para mim. ✨
         </p>
 
         <section class="secao-sentimentos">
-            <h2>Isso é pra quando você estiver sentindo algo:</h2>
+            <h2>Um carinho para quando você estiver:</h2>
             <div class="botoes-sentimentos">
-                <button onclick="abrirModal('triste')" class="botao-sentimento sentimento-triste">
-                    Triste 🥺
-                </button>
-                <button onclick="abrirModal('cansada')" class="botao-sentimento sentimento-cansada">
-                    Cansada 😩
-                </button>
-                <button onclick="abrirModal('saudade')" class="botao-sentimento sentimento-saudade">
-                    Com saudade 😔
-                </button>
-                <button onclick="abrirModal('feliz')" class="botao-sentimento sentimento-feliz">
-                    Feliz 🥰
-                </button>
+                <button onclick="abrirModal('triste')" class="botao-sentimento sentimento-triste">Triste 🥺</button>
+                <button onclick="abrirModal('cansada')" class="botao-sentimento sentimento-cansada">Cansada 😩</button>
+                <button onclick="abrirModal('saudade')" class="botao-sentimento sentimento-saudade">Com saudade 😔</button>
+                <button onclick="abrirModal('feliz')" class="botao-sentimento sentimento-feliz">Feliz 🥰</button>
             </div>
         </section>
 
         <section id="secao-razoes">
-            <h2>Razão para eu te amar:</h2>
+            <h2>Por que você é incrível:</h2>
             <div class="caixa-razao">
-                <p id="razao-texto">
-                    ...
-                </p>
+                <p id="razao-texto">...</p>
             </div>
-            <button id="botao-nova-razao">Outra razão 🥰</button>
+            <button id="botao-nova-razao">Ver mais ✨</button>
         </section>
 
         <section id="mensagem-especial">
             <div class="icone-musical">🎵</div>
-            <p>Agora, meu amor, eu separei algo muito especial pra você...</p>
-            <p>Uma música que expressa tudo que eu sinto. Clica aqui e deixa ela tocar enquanto você pensa em nós 💕</p>
-            <a href="https://www.youtube.com/watch?v=77A5E2kwLBE&list=RD77A5E2kwLBE&start_radio=1" target="_blank" class="link-especial">🎶 Ouvir Nossa Música 🎶</a>
+            <p>Separei uma música que me lembra muito você...</p>
+            <a href="https://www.youtube.com/watch?v=FkXWfreN2QA" target="_blank" class="link-especial">🎶 Ouvir Nossa Música 🎶</a>
         </section>
 
         <p class="nota-de-amor">
-            ✨ Este site é um projeto de amor contínuo. Com o passar do tempo, vou atualizá-lo com novas fotos, músicas e mensagens, para que ele possa ficar aceso no seu coração e você possa entrar nele sempre que quiser, é apenas um lembrete do meu carinho. ✨
+            ✨ Este site é um cantinho para você lembrar o quanto é querida. ✨
         </p>
-
     </div>
 
     <audio id="musica-de-fundo" src="Audio/nossa-musica.mp3" loop></audio>
 
     <div id="modal-overlay" class="modal-overlay">
         <div class="modal-conteudo">
-            <span class="modal-titulo">Selecionei isto para você, meu amor:</span>
+            <span class="modal-titulo">Para você:</span>
             <p id="modal-frase" class="modal-frase"></p>
-            <button class="modal-fechar" onclick="fecharModal()">
-                &times; </button>
+            <button class="modal-fechar" onclick="fecharModal()">&times;</button>
         </div>
     </div>
 
@@ -106,5 +90,4 @@
     <script src="JS/script.js"></script>
     <script src="JS/razoes.js"></script>
 </body>
-
 </html>
